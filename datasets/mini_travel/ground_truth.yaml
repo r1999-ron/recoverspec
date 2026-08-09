@@ -1,0 +1,7 @@
+contracts:
+  - {tool: book_flight, difficulty: HARD, operation_type: CREATE, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: WAIT_AND_VERIFY, verification: {tool: search_booking, mapping: {book_flight.traveler_token: search_booking.passenger_reference}}, compensation: {tool: cancel_flight, mapping: {book_flight.booking_id: cancel_flight.record_locator}}}
+  - {tool: search_booking, difficulty: MEDIUM, operation_type: READ, side_effect: false, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: get_booking, difficulty: EASY, operation_type: READ, side_effect: false, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: cancel_flight, difficulty: HARD, operation_type: DELETE, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: ESCALATE}
+  - {tool: reserve_hotel, difficulty: HARD, operation_type: CREATE, side_effect: true, idempotency: CONDITIONAL, retry_strategy: SAFE_RETRY}
+

@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info: {title: MiniTravel, version: 1.0.0}
+paths:
+  /flight-holds:
+    post: {operationId: book_flight, requestBody: {content: {application/json: {schema: {type: object, properties: {traveler_token: {type: string}, itinerary: {type: string}}, required: [traveler_token]}}}}, responses: {'200': {description: Booked, content: {application/json: {schema: {type: object, properties: {booking_id: {type: string}}}}}}}}
+  /locator:
+    get: {operationId: search_booking, parameters: [{name: passenger_reference, in: query, schema: {type: string}}], responses: {'200': {description: Located}}}
+  /bookings/{record_locator}:
+    get: {operationId: get_booking, parameters: [{name: record_locator, in: path, schema: {type: string}}], responses: {'200': {description: Booking}}}
+  /void-flight:
+    post: {operationId: cancel_flight, requestBody: {content: {application/json: {schema: {type: object, properties: {record_locator: {type: string}}}}}}, responses: {'200': {description: Voided}}}
+  /hotel-allotments:
+    post: {operationId: reserve_hotel, requestBody: {content: {application/json: {schema: {type: object, properties: {stay_key: {type: string}, hotel: {type: string}}}}}}, responses: {'200': {description: Reserved}}}

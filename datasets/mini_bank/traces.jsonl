@@ -1,0 +1,4 @@
+{"session":"b1","operation":"transfer_funds","inputs":{"remittance_note":"R-A","amount":5},"output":{"transaction_id":"TX1"}}
+{"session":"b1","operation":"find_transfer_by_reference","inputs":{"statement_memo":"R-A"},"output":[{"transaction_id":"TX1"}]}
+{"session":"b2","operation":"transfer_funds","inputs":{"remittance_note":"R-B","amount":7},"output":{"transaction_id":"TX2"}}
+{"session":"b2","operation":"find_transfer_by_reference","inputs":{"statement_memo":"R-B"},"output":[{"transaction_id":"TX2"}]}

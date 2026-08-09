@@ -1,0 +1,8 @@
+contracts:
+  - {tool: create_order, difficulty: EASY, operation_type: CREATE, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: VERIFY_BEFORE_RETRY, verification: {tool: search_orders, mapping: {create_order.client_reference: search_orders.client_reference}}, compensation: {tool: cancel_order, mapping: {create_order.order_id: cancel_order.order_id}}}
+  - {tool: search_orders, difficulty: EASY, operation_type: READ, side_effect: false, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: cancel_order, difficulty: EASY, operation_type: DELETE, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: ESCALATE}
+  - {tool: create_payment, difficulty: MEDIUM, operation_type: EXTERNAL_SIDE_EFFECT, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: VERIFY_BEFORE_RETRY, verification: {tool: find_transactions, mapping: {create_payment.client_reference: find_transactions.external_reference}}, compensation: {tool: refund_payment, mapping: {create_payment.payment_id: refund_payment.transaction}}}
+  - {tool: find_transactions, difficulty: MEDIUM, operation_type: READ, side_effect: false, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: refund_payment, difficulty: MEDIUM, operation_type: EXTERNAL_SIDE_EFFECT, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: ESCALATE}
+

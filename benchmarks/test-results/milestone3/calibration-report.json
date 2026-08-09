@@ -1,0 +1,55 @@
+{
+  "buckets": [
+    {
+      "absolute_gap": 0.0,
+      "count": 23,
+      "empirical_accuracy": 0.0,
+      "mean_predicted_confidence": 0.0,
+      "range": "0.0-0.5"
+    },
+    {
+      "absolute_gap": 0.038461538461538436,
+      "count": 104,
+      "empirical_accuracy": 0.46153846153846156,
+      "mean_predicted_confidence": 0.5,
+      "range": "0.5-0.6"
+    },
+    {
+      "absolute_gap": 0.019767441860465196,
+      "count": 172,
+      "empirical_accuracy": 0.8488372093023255,
+      "mean_predicted_confidence": 0.8686046511627907,
+      "range": "0.8-0.9"
+    }
+  ],
+  "count": 299,
+  "expected_calibration_error": 0.0247491638795987,
+  "metadata": {
+    "dataset_versions": [
+      "banking:1.0.0",
+      "cloud:1.0.0",
+      "commerce:1.0.0",
+      "support:1.0.0",
+      "travel:1.0.0"
+    ],
+    "enabled_evidence_providers": [
+      "documentation",
+      "openapi",
+      "source_code",
+      "traces"
+    ],
+    "model": "none",
+    "model_parameters": {},
+    "prompt_hash": "fb912152237dc352f5d4e60b0bdf62b52c24ea136e5425f54f51ccd474d8248d",
+    "prompt_version": "m3-v1",
+    "random_seed": 11,
+    "recoverspec_code_version": "unavailable",
+    "strategies": [
+      "RULES_ONLY",
+      "LLM_ONLY",
+      "HYBRID"
+    ],
+    "timestamp": "2026-08-09T08:11:38.853300+00:00"
+  },
+  "warning": "Confidence is a synthesis score; probabilistic calibration is not claimed."
+}

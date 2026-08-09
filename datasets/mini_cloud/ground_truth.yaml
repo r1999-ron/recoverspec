@@ -1,0 +1,6 @@
+contracts:
+  - {tool: provision_vm, difficulty: VERY_HARD, operation_type: CREATE, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: WAIT_AND_VERIFY, verification: {tool: find_instance, mapping: {provision_vm.deployment_token: find_instance.tenant_marker}}, compensation: {tool: terminate_vm, mapping: {provision_vm.instance_id: terminate_vm.instance_id}}}
+  - {tool: get_operation_status, difficulty: EASY, operation_type: READ, side_effect: false, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: find_instance, difficulty: MEDIUM, operation_type: READ, side_effect: false, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: terminate_vm, difficulty: MEDIUM, operation_type: DELETE, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: ESCALATE}
+

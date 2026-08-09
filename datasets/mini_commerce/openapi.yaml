@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info: {title: MiniCommerce, version: 1.0.0}
+paths:
+  /orders:
+    post: {operationId: create_order, requestBody: {content: {application/json: {schema: {type: object, properties: {customer_id: {type: string}, client_reference: {type: string}}, required: [customer_id, client_reference]}}}}, responses: {'200': {description: Created, content: {application/json: {schema: {type: object, properties: {order_id: {type: string}, client_reference: {type: string}}}}}}}}
+  /orders/search:
+    get: {operationId: search_orders, parameters: [{name: client_reference, in: query, schema: {type: string}}], responses: {'200': {description: Found}}}
+  /orders/{order_id}/cancel:
+    post: {operationId: cancel_order, parameters: [{name: order_id, in: path, required: true, schema: {type: string}}], responses: {'200': {description: Cancelled}}}
+  /payments:
+    post: {operationId: create_payment, requestBody: {content: {application/json: {schema: {type: object, properties: {order_id: {type: string}, client_reference: {type: string}, amount: {type: number}}, required: [order_id, client_reference, amount]}}}}, responses: {'200': {description: Paid, content: {application/json: {schema: {type: object, properties: {payment_id: {type: string}}}}}}}}
+  /transactions/search:
+    get: {operationId: find_transactions, parameters: [{name: external_reference, in: query, schema: {type: string}}], responses: {'200': {description: Found}}}
+  /payments/{transaction}/refund:
+    post: {operationId: refund_payment, parameters: [{name: transaction, in: path, schema: {type: string}}], responses: {'200': {description: Refunded}}}

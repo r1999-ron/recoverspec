@@ -1,0 +1,4 @@
+{"session":"t1","operation":"book_flight","inputs":{"traveler_token":"T-A"},"output":{"booking_id":"B1"}}
+{"session":"t1","operation":"search_booking","inputs":{"passenger_reference":"T-A"},"output":[{"booking_id":"B1"}]}
+{"session":"t2","operation":"book_flight","inputs":{"traveler_token":"T-B"},"output":{"booking_id":"B2"}}
+{"session":"t2","operation":"search_booking","inputs":{"passenger_reference":"T-B"},"output":[{"booking_id":"B2"}]}

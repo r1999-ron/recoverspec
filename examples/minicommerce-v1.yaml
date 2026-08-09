@@ -1,0 +1,66 @@
+openapi: 3.1.0
+info: {title: MiniCommerce V1, version: 1.0.0}
+paths:
+  /orders:
+    post:
+      operationId: create_order
+      summary: Creates a new order
+      tags: [orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {client_reference: {type: string}, sku: {type: string}, quantity: {type: integer}}
+      responses:
+        '201': {description: Created, content: {application/json: {schema: {type: object, properties: {order_id: {type: string}}}}}}
+    get:
+      operationId: search_orders
+      summary: Search orders by client reference
+      parameters: [{name: client_reference, in: query, schema: {type: string}}]
+      responses: {'200': {description: Matches}}
+  /orders/{order_id}:
+    get:
+      operationId: get_order
+      tags: [orders]
+      parameters: [{name: order_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Order}}
+    delete:
+      operationId: cancel_order
+      tags: [orders]
+      parameters: [{name: order_id, in: path, required: true, schema: {type: string}}]
+      responses: {'204': {description: Cancelled}}
+  /payments:
+    post:
+      operationId: create_payment
+      summary: Charge a payment method
+      tags: [payments]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, properties: {amount: {type: number}, payment_method: {type: string}}}}}}
+      responses: {'201': {description: Charged, content: {application/json: {schema: {type: object, properties: {payment_id: {type: string}}}}}}}
+  /payments/{payment_id}:
+    get:
+      operationId: get_payment
+      tags: [payments]
+      parameters: [{name: payment_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Payment}}
+  /payments/{payment_id}/refund:
+    post:
+      operationId: refund_payment
+      tags: [payments]
+      parameters: [{name: payment_id, in: path, required: true, schema: {type: string}}]
+      responses: {'202': {description: Refund initiated}}
+  /confirmations:
+    post:
+      operationId: send_confirmation
+      summary: Send an external confirmation message
+      tags: [messages]
+      requestBody: {content: {application/json: {schema: {type: object, properties: {recipient: {type: string}, body: {type: string}}}}}}
+      responses: {'202': {description: Accepted, content: {application/json: {schema: {type: object, properties: {message_id: {type: string}}}}}}}
+  /confirmations/{message_id}:
+    get:
+      operationId: get_message_status
+      tags: [messages]
+      parameters: [{name: message_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Delivery status}}
+

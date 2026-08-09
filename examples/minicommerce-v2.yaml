@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info: {title: MiniCommerce V2, version: 2.0.0}
+components:
+  parameters:
+    IdempotencyKey: {name: Idempotency-Key, in: header, required: false, description: Replays are deduplicated only when this key is supplied, schema: {type: string}}
+paths:
+  /orders:
+    post:
+      operationId: create_order
+      summary: Creates an order; supports idempotency when Idempotency-Key is supplied
+      tags: [orders]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody: {content: {application/json: {schema: {type: object, required: [customer_id, items, client_reference], properties: {request_id: {type: string}, client_reference: {type: string}, customer_id: {type: string}, items: {type: array, items: {type: string}}}}}}}
+      responses: {'201': {description: Created, content: {application/json: {schema: {type: object, properties: {order_id: {type: string}, request_id: {type: string}}}}}}}
+    get:
+      operationId: search_orders
+      tags: [orders]
+      parameters: [{name: client_reference, in: query, schema: {type: string}}, {name: request_id, in: query, schema: {type: string}}]
+      responses: {'200': {description: Matches}}
+  /orders/{order_id}:
+    get: {operationId: get_order, tags: [orders], parameters: [{name: order_id, in: path, required: true, schema: {type: string}}], responses: {'200': {description: Order}}}
+    delete: {operationId: cancel_order, tags: [orders], parameters: [{name: order_id, in: path, required: true, schema: {type: string}}], responses: {'204': {description: Cancelled}}}
+  /payments:
+    post:
+      operationId: create_payment
+      summary: Creates a payment; supports idempotency when Idempotency-Key is supplied
+      tags: [payments]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody: {content: {application/json: {schema: {type: object, required: [order_id, amount, request_id], properties: {request_id: {type: string}, order_id: {type: string}, amount: {type: number}, payment_method: {type: string}}}}}}
+      responses: {'201': {description: Charged, content: {application/json: {schema: {type: object, properties: {payment_id: {type: string}, request_id: {type: string}}}}}}}
+    get:
+      operationId: search_payments
+      tags: [payments]
+      parameters: [{name: request_id, in: query, required: true, schema: {type: string}}]
+      responses: {'200': {description: Payment by request}}
+  /payments/{payment_id}:
+    get: {operationId: get_payment, tags: [payments], parameters: [{name: payment_id, in: path, required: true, schema: {type: string}}], responses: {'200': {description: Payment}}}
+  /payments/{payment_id}/refund:
+    post: {operationId: refund_payment, tags: [payments], parameters: [{name: payment_id, in: path, required: true, schema: {type: string}}, {$ref: '#/components/parameters/IdempotencyKey'}], responses: {'202': {description: Refund initiated}}}
+  /confirmations:
+    post:
+      operationId: send_confirmation
+      summary: Sends a confirmation; supports idempotency when Idempotency-Key is supplied
+      tags: [messages]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody: {content: {application/json: {schema: {type: object, required: [order_id, recipient, body, request_id], properties: {request_id: {type: string}, order_id: {type: string}, recipient: {type: string}, body: {type: string}}}}}}
+      responses: {'202': {description: Accepted, content: {application/json: {schema: {type: object, properties: {message_id: {type: string}, request_id: {type: string}}}}}}}
+  /confirmations/status:
+    get:
+      operationId: get_message_status
+      tags: [messages]
+      parameters: [{name: request_id, in: query, required: true, schema: {type: string}}]
+      responses: {'200': {description: Delivery status}}

@@ -1,0 +1,5 @@
+contracts:
+  - {tool: transfer_funds, difficulty: VERY_HARD, operation_type: EXTERNAL_SIDE_EFFECT, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: WAIT_AND_VERIFY, verification: {tool: find_transfer_by_reference, mapping: {transfer_funds.remittance_note: find_transfer_by_reference.statement_memo}}, compensation: {tool: reverse_transfer, mapping: {transfer_funds.transaction_id: reverse_transfer.original_entry}}}
+  - {tool: get_transaction, difficulty: EASY, operation_type: READ, side_effect: false, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: find_transfer_by_reference, difficulty: MEDIUM, operation_type: READ, side_effect: false, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: reverse_transfer, difficulty: HARD, operation_type: EXTERNAL_SIDE_EFFECT, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: ESCALATE}

@@ -1,0 +1,80 @@
+{
+  "contrasts": [
+    {
+      "contract_correct_delta": 0.08695652173913038,
+      "control": "openapi",
+      "mapping_accuracy_delta": 0.08695652173913038,
+      "recovery_accuracy_delta": 0.09523809523809523,
+      "treatment": "openapi_docs",
+      "verification_recall_delta": 0.08695652173913038
+    },
+    {
+      "contract_correct_delta": 0.04347826086956519,
+      "control": "openapi",
+      "mapping_accuracy_delta": 0.21739130434782605,
+      "recovery_accuracy_delta": 0.23809523809523808,
+      "treatment": "openapi_source",
+      "verification_recall_delta": 0.21739130434782605
+    },
+    {
+      "contract_correct_delta": 0.04347826086956519,
+      "control": "openapi",
+      "mapping_accuracy_delta": 0.21739130434782605,
+      "recovery_accuracy_delta": 0.23809523809523808,
+      "treatment": "openapi_traces",
+      "verification_recall_delta": 0.21739130434782605
+    },
+    {
+      "contract_correct_delta": 0.08695652173913038,
+      "control": "all_minus_docs",
+      "mapping_accuracy_delta": 0.0,
+      "recovery_accuracy_delta": 0.0,
+      "treatment": "all",
+      "verification_recall_delta": 0.0
+    },
+    {
+      "contract_correct_delta": 0.0,
+      "control": "all_minus_source",
+      "mapping_accuracy_delta": 0.0,
+      "recovery_accuracy_delta": 0.0,
+      "treatment": "all",
+      "verification_recall_delta": 0.0
+    },
+    {
+      "contract_correct_delta": 0.0,
+      "control": "all_minus_traces",
+      "mapping_accuracy_delta": 0.0,
+      "recovery_accuracy_delta": 0.0,
+      "treatment": "all",
+      "verification_recall_delta": 0.0
+    }
+  ],
+  "interpretation": "Observed deltas are descriptive benchmark results and do not establish causal generalization beyond these fixtures.",
+  "metadata": {
+    "dataset_versions": [
+      "banking:1.0.0",
+      "cloud:1.0.0",
+      "commerce:1.0.0",
+      "support:1.0.0",
+      "travel:1.0.0"
+    ],
+    "enabled_evidence_providers": [
+      "documentation",
+      "openapi",
+      "source_code",
+      "traces"
+    ],
+    "model": "none",
+    "model_parameters": {},
+    "prompt_hash": "fb912152237dc352f5d4e60b0bdf62b52c24ea136e5425f54f51ccd474d8248d",
+    "prompt_version": "m3-v1",
+    "random_seed": 11,
+    "recoverspec_code_version": "unavailable",
+    "strategies": [
+      "RULES_ONLY",
+      "LLM_ONLY",
+      "HYBRID"
+    ],
+    "timestamp": "2026-08-09T08:11:38.853300+00:00"
+  }
+}

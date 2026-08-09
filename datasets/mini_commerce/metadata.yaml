@@ -1,0 +1,4 @@
+name: MiniCommerce Recovery Benchmark
+version: 1.0.0
+domain: commerce
+description: Orders and payments with mixed correlation terminology.

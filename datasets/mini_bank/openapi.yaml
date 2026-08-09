@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info: {title: MiniBank, version: 1.0.0}
+paths:
+  /ledger-movements:
+    post: {operationId: transfer_funds, requestBody: {content: {application/json: {schema: {type: object, properties: {remittance_note: {type: string}, amount: {type: number}, from_account: {type: string}, to_account: {type: string}}}}}}, responses: {'200': {description: Transferred, content: {application/json: {schema: {type: object, properties: {transaction_id: {type: string}}}}}}}}
+  /transactions/{transaction_id}:
+    get: {operationId: get_transaction, parameters: [{name: transaction_id, in: path, schema: {type: string}}], responses: {'200': {description: Transaction}}}
+  /ledger/reconcile:
+    get: {operationId: find_transfer_by_reference, parameters: [{name: statement_memo, in: query, schema: {type: string}}], responses: {'200': {description: Matches}}}
+  /adjustments:
+    post: {operationId: reverse_transfer, requestBody: {content: {application/json: {schema: {type: object, properties: {original_entry: {type: string}}}}}}, responses: {'200': {description: Reversed}}}

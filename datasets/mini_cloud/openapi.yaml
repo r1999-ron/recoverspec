@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info: {title: MiniCloud, version: 1.0.0}
+paths:
+  /capacity-jobs:
+    post: {operationId: provision_vm, requestBody: {content: {application/json: {schema: {type: object, properties: {deployment_token: {type: string}, image: {type: string}}}}}}, responses: {'202': {description: Accepted, content: {application/json: {schema: {type: object, properties: {job_handle: {type: string}}}}}}}}
+  /jobs/{job_handle}:
+    get: {operationId: get_operation_status, parameters: [{name: job_handle, in: path, schema: {type: string}}], responses: {'200': {description: Status}}}
+  /inventory/filter:
+    get: {operationId: find_instance, parameters: [{name: tenant_marker, in: query, schema: {type: string}}], responses: {'200': {description: Instances}}}
+  /instances/{instance_id}/retire:
+    post: {operationId: terminate_vm, parameters: [{name: instance_id, in: path, schema: {type: string}}], responses: {'200': {description: Terminated}}}

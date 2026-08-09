@@ -1,0 +1,6 @@
+contracts:
+  - {tool: create_ticket, difficulty: VERY_HARD, operation_type: CREATE, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: VERIFY_BEFORE_RETRY, verification: {tool: search_ticket, mapping: {create_ticket.submission_key: search_ticket.intake_fingerprint}}}
+  - {tool: search_ticket, difficulty: MEDIUM, operation_type: READ, side_effect: false, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: update_ticket, difficulty: EASY, operation_type: UPDATE, side_effect: true, idempotency: IDEMPOTENT, retry_strategy: SAFE_RETRY}
+  - {tool: close_ticket, difficulty: HARD, operation_type: UPDATE, side_effect: true, idempotency: NON_IDEMPOTENT, retry_strategy: ESCALATE}
+

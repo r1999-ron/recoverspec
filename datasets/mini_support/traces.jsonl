@@ -1,0 +1,4 @@
+{"session":"s1","operation":"create_ticket","inputs":{"submission_key":"S-A"},"output":{"case_number":"C1"}}
+{"session":"s1","operation":"search_ticket","inputs":{"intake_fingerprint":"S-A"},"output":[{"case_number":"C1"}]}
+{"session":"s2","operation":"create_ticket","inputs":{"submission_key":"S-B"},"output":{"case_number":"C2"}}
+{"session":"s2","operation":"search_ticket","inputs":{"intake_fingerprint":"S-B"},"output":[{"case_number":"C2"}]}

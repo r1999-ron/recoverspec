@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info: {title: MiniSupport, version: 1.0.0}
+paths:
+  /inbox:
+    post: {operationId: create_ticket, requestBody: {content: {application/json: {schema: {type: object, properties: {submission_key: {type: string}, subject: {type: string}}}}}}, responses: {'200': {description: Opened, content: {application/json: {schema: {type: object, properties: {case_number: {type: string}}}}}}}}
+  /cases/query:
+    get: {operationId: search_ticket, parameters: [{name: intake_fingerprint, in: query, schema: {type: string}}], responses: {'200': {description: Results}}}
+  /cases/{case_number}:
+    patch: {operationId: update_ticket, parameters: [{name: case_number, in: path, schema: {type: string}}], requestBody: {content: {application/json: {schema: {type: object, properties: {note: {type: string}}}}}}, responses: {'200': {description: Updated}}}
+  /cases/{case_number}/resolve:
+    post: {operationId: close_ticket, parameters: [{name: case_number, in: path, schema: {type: string}}], responses: {'200': {description: Closed}}}

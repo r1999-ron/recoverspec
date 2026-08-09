@@ -1,0 +1,4 @@
+{"session":"v1","operation":"provision_vm","inputs":{"deployment_token":"D-A"},"output":{"job_handle":"J1"}}
+{"session":"v1","operation":"find_instance","inputs":{"tenant_marker":"D-A"},"output":[{"instance_id":"I1"}]}
+{"session":"v2","operation":"provision_vm","inputs":{"deployment_token":"D-B"},"output":{"job_handle":"J2"}}
+{"session":"v2","operation":"find_instance","inputs":{"tenant_marker":"D-B"},"output":[{"instance_id":"I2"}]}

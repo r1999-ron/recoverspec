@@ -1,0 +1,4 @@
+{"session":"c1","operation":"create_payment","inputs":{"client_reference":"PAY-A","amount":10},"output":{"payment_id":"P1"}}
+{"session":"c1","operation":"find_transactions","inputs":{"external_reference":"PAY-A"},"output":[{"payment_id":"P1"}]}
+{"session":"c2","operation":"create_payment","inputs":{"client_reference":"PAY-B","amount":20},"output":{"payment_id":"P2"}}
+{"session":"c2","operation":"find_transactions","inputs":{"external_reference":"PAY-B"},"output":[{"payment_id":"P2"}]}
